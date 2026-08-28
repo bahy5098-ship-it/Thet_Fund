@@ -41,7 +41,8 @@ async function listInterns(req, res) {
     const withSkills = await attachSkills(rows);
     res.json(withSkills);
   } catch (err) {
-    res.status(500).json({ message: 'Could not load interns.', error: err.message });
+    console.error('Could not load interns:', err);
+    res.status(500).json({ message: 'Could not load interns.' });
   }
 }
 
@@ -65,7 +66,8 @@ async function getIntern(req, res) {
 
     res.json({ ...withSkills, placements });
   } catch (err) {
-    res.status(500).json({ message: 'Could not load intern.', error: err.message });
+    console.error('Could not load intern:', err);
+    res.status(500).json({ message: 'Could not load intern.' });
   }
 }
 
@@ -89,7 +91,8 @@ async function createIntern(req, res) {
     }
     res.status(201).json({ id: internId, message: 'Intern created.' });
   } catch (err) {
-    res.status(500).json({ message: 'Could not create intern.', error: err.message });
+    console.error('Could not create intern:', err);
+    res.status(500).json({ message: 'Could not create intern.' });
   }
 }
 
@@ -110,7 +113,8 @@ async function updateIntern(req, res) {
     }
     res.json({ message: 'Intern updated.' });
   } catch (err) {
-    res.status(500).json({ message: 'Could not update intern.', error: err.message });
+    console.error('Could not update intern:', err);
+    res.status(500).json({ message: 'Could not update intern.' });
   }
 }
 
@@ -119,7 +123,8 @@ async function deleteIntern(req, res) {
     await pool.execute('UPDATE interns SET status = \'Cancelled\' WHERE id = ?', [req.params.id]);
     res.json({ message: 'Intern deactivated.' });
   } catch (err) {
-    res.status(500).json({ message: 'Could not deactivate intern.', error: err.message });
+    console.error('Could not deactivate intern:', err);
+    res.status(500).json({ message: 'Could not deactivate intern.' });
   }
 }
 

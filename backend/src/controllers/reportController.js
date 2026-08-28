@@ -8,7 +8,8 @@ async function internshipReport(req, res) {
     );
     res.json(rows);
   } catch (err) {
-    res.status(500).json({ message: 'Could not build internship report.', error: err.message });
+    console.error('Could not build internship report:', err);
+    res.status(500).json({ message: 'Could not build internship report.' });
   }
 }
 
@@ -23,7 +24,8 @@ async function institutionReport(req, res) {
     );
     res.json(rows);
   } catch (err) {
-    res.status(500).json({ message: 'Could not build institution report.', error: err.message });
+    console.error('Could not build institution report:', err);
+    res.status(500).json({ message: 'Could not build institution report.' });
   }
 }
 
@@ -36,7 +38,8 @@ async function skillsReport(req, res) {
     );
     res.json(rows);
   } catch (err) {
-    res.status(500).json({ message: 'Could not build skills report.', error: err.message });
+    console.error('Could not build skills report:', err);
+    res.status(500).json({ message: 'Could not build skills report.' });
   }
 }
 
@@ -49,7 +52,8 @@ async function placementReport(req, res) {
     );
     res.json(rows);
   } catch (err) {
-    res.status(500).json({ message: 'Could not build placement report.', error: err.message });
+    console.error('Could not build placement report:', err);
+    res.status(500).json({ message: 'Could not build placement report.' });
   }
 }
 

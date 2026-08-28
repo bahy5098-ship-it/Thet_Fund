@@ -8,7 +8,8 @@ async function listUsers(req, res) {
     );
     res.json(rows);
   } catch (err) {
-    res.status(500).json({ message: 'Could not load users.', error: err.message });
+    console.error('Could not load users:', err);
+    res.status(500).json({ message: 'Could not load users.' });
   }
 }
 
@@ -25,7 +26,8 @@ async function createUser(req, res) {
     );
     res.status(201).json({ id: result.insertId, message: 'User created.' });
   } catch (err) {
-    res.status(500).json({ message: 'Could not create user.', error: err.message });
+    console.error('Could not create user:', err);
+    res.status(500).json({ message: 'Could not create user.' });
   }
 }
 
@@ -35,7 +37,8 @@ async function updateUser(req, res) {
     await pool.execute('UPDATE users SET name=?, role=?, status=? WHERE id=?', [name, role, status, req.params.id]);
     res.json({ message: 'User updated.' });
   } catch (err) {
-    res.status(500).json({ message: 'Could not update user.', error: err.message });
+    console.error('Could not update user:', err);
+    res.status(500).json({ message: 'Could not update user.' });
   }
 }
 

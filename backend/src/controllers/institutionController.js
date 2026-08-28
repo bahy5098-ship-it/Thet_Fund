@@ -9,7 +9,8 @@ async function listInstitutions(req, res) {
     );
     res.json(rows);
   } catch (err) {
-    res.status(500).json({ message: 'Could not load institutions.', error: err.message });
+    console.error('Could not load institutions:', err);
+    res.status(500).json({ message: 'Could not load institutions.' });
   }
 }
 
@@ -19,7 +20,8 @@ async function getInstitution(req, res) {
     if (!rows[0]) return res.status(404).json({ message: 'Institution not found.' });
     res.json(rows[0]);
   } catch (err) {
-    res.status(500).json({ message: 'Could not load institution.', error: err.message });
+    console.error('Could not load institution:', err);
+    res.status(500).json({ message: 'Could not load institution.' });
   }
 }
 
@@ -34,7 +36,8 @@ async function createInstitution(req, res) {
     );
     res.status(201).json({ id: result.insertId, message: 'Institution created.' });
   } catch (err) {
-    res.status(500).json({ message: 'Could not create institution.', error: err.message });
+    console.error('Could not create institution:', err);
+    res.status(500).json({ message: 'Could not create institution.' });
   }
 }
 
@@ -47,7 +50,8 @@ async function updateInstitution(req, res) {
     );
     res.json({ message: 'Institution updated.' });
   } catch (err) {
-    res.status(500).json({ message: 'Could not update institution.', error: err.message });
+    console.error('Could not update institution:', err);
+    res.status(500).json({ message: 'Could not update institution.' });
   }
 }
 

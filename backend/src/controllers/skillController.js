@@ -5,7 +5,8 @@ async function listSkills(req, res) {
     const [rows] = await pool.query('SELECT * FROM skills ORDER BY category, name');
     res.json(rows);
   } catch (err) {
-    res.status(500).json({ message: 'Could not load skills.', error: err.message });
+    console.error('Could not load skills:', err);
+    res.status(500).json({ message: 'Could not load skills.' });
   }
 }
 
@@ -16,7 +17,8 @@ async function createSkill(req, res) {
     const [result] = await pool.execute('INSERT INTO skills (name, category) VALUES (?,?)', [name, category]);
     res.status(201).json({ id: result.insertId, message: 'Skill created.' });
   } catch (err) {
-    res.status(500).json({ message: 'Could not create skill.', error: err.message });
+    console.error('Could not create skill:', err);
+    res.status(500).json({ message: 'Could not create skill.' });
   }
 }
 

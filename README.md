@@ -102,6 +102,32 @@ show the dashboard → open an intern profile → open Matching to show
 recommended opportunities with match percentages → open an opportunity to see
 top candidate interns → create a placement → confirm it appears in Reports.
 
+## Production deployment
+
+The frontend and backend are deployed as separate services. Use a managed MySQL
+8 database, deploy `backend` as a Node.js web service with `npm start`, and
+deploy `frontend` as a static Vite site with `npm run build` and publish the
+`frontend/dist` directory.
+
+Backend environment variables:
+
+```text
+NODE_ENV=production
+PORT=5000
+FRONTEND_URL=https://your-frontend-domain.example
+DB_HOST=your-managed-mysql-host
+DB_USER=your-managed-mysql-user
+DB_PASSWORD=your-managed-mysql-password
+DB_NAME=thet_connect
+JWT_SECRET=<at least 32 random characters>
+```
+
+Create the production schema once with `backend/database/schema.sql`. Do not
+run the demo seed script in production. Configure the platform health check to
+call `/api/health`; it returns `503` when the database is unavailable. Set the
+frontend `VITE_API_URL` to the deployed API URL ending in `/api`, then rebuild.
+Never commit `.env` files or real credentials.
+
 ## Future enhancements (out of scope for this prototype)
 
 Online applications, automated email/SMS notifications, document/CV uploads,

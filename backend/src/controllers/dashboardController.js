@@ -58,7 +58,8 @@ async function getDashboard(req, res) {
       recent_activities: recentActivities,
     });
   } catch (err) {
-    res.status(500).json({ message: 'Could not load dashboard data.', error: err.message });
+    console.error('Could not load dashboard data:', err);
+    res.status(500).json({ message: 'Could not load dashboard data.' });
   }
 }
 

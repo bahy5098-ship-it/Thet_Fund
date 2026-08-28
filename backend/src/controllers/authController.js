@@ -5,7 +5,7 @@ const pool = require('../config/db');
 function signToken(user) {
   return jwt.sign(
     { id: user.id, name: user.name, email: user.email, role: user.role },
-    process.env.JWT_SECRET || 'dev_secret_change_me',
+    process.env.JWT_SECRET,
     { expiresIn: '8h' }
   );
 }
@@ -36,13 +36,14 @@ async function login(req, res) {
       user: { id: user.id, name: user.name, email: user.email, role: user.role },
     });
   } catch (err) {
-    res.status(500).json({ message: 'Login failed.', error: err.message });
+    console.error('Login failed:', err);
+    res.status(500).json({ message: 'Login failed.' });
   }
 }
 
 async function register(req, res) {
   try {
-    const { name, email, password, role } = req.body;
+    const { name, email, password } = req.body;
     if (!name || !email || !password) {
       return res.status(400).json({ message: 'Name, email, and password are required.' });
     }
@@ -53,13 +54,14 @@ async function register(req, res) {
     const hash = await bcrypt.hash(password, 10);
     const [result] = await pool.execute(
       'INSERT INTO users (name, email, password, role, status) VALUES (?,?,?,?,\'active\')',
-      [name, email, hash, role || 'intern']
+      [name, email, hash, 'intern']
     );
-    const user = { id: result.insertId, name, email, role: role || 'intern' };
+    const user = { id: result.insertId, name, email, role: 'intern' };
     const token = signToken(user);
     res.status(201).json({ token, user });
   } catch (err) {
-    res.status(500).json({ message: 'Registration failed.', error: err.message });
+    console.error('Registration failed:', err);
+    res.status(500).json({ message: 'Registration failed.' });
   }
 }
 
@@ -72,7 +74,8 @@ async function me(req, res) {
     if (!rows[0]) return res.status(404).json({ message: 'User not found.' });
     res.json(rows[0]);
   } catch (err) {
-    res.status(500).json({ message: 'Could not load profile.', error: err.message });
+    console.error('Could not load profile:', err);
+    res.status(500).json({ message: 'Could not load profile.' });
   }
 }
 

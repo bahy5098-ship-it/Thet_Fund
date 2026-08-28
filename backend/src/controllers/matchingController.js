@@ -33,7 +33,8 @@ async function matchForIntern(req, res) {
     results.sort((a, b) => b.score - a.score);
     res.json({ intern: internRows[0], matches: results });
   } catch (err) {
-    res.status(500).json({ message: 'Could not compute matches.', error: err.message });
+    console.error('Could not compute matches:', err);
+    res.status(500).json({ message: 'Could not compute matches.' });
   }
 }
 
@@ -68,7 +69,8 @@ async function matchForOpportunity(req, res) {
     results.sort((a, b) => b.score - a.score);
     res.json({ opportunity: oppRows[0], candidates: results });
   } catch (err) {
-    res.status(500).json({ message: 'Could not compute candidates.', error: err.message });
+    console.error('Could not compute candidates:', err);
+    res.status(500).json({ message: 'Could not compute candidates.' });
   }
 }
 

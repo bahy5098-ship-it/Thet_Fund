@@ -17,7 +17,8 @@ async function listPlacements(req, res) {
     const [rows] = await pool.query(sql, params);
     res.json(rows);
   } catch (err) {
-    res.status(500).json({ message: 'Could not load placements.', error: err.message });
+    console.error('Could not load placements:', err);
+    res.status(500).json({ message: 'Could not load placements.' });
   }
 }
 
@@ -39,7 +40,8 @@ async function createPlacement(req, res) {
     );
     res.status(201).json({ id: result.insertId, message: 'Placement created.' });
   } catch (err) {
-    res.status(500).json({ message: 'Could not create placement.', error: err.message });
+    console.error('Could not create placement:', err);
+    res.status(500).json({ message: 'Could not create placement.' });
   }
 }
 
@@ -62,7 +64,8 @@ async function updatePlacement(req, res) {
 
     res.json({ message: 'Placement updated.' });
   } catch (err) {
-    res.status(500).json({ message: 'Could not update placement.', error: err.message });
+    console.error('Could not update placement:', err);
+    res.status(500).json({ message: 'Could not update placement.' });
   }
 }
 

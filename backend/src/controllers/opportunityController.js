@@ -38,7 +38,8 @@ async function listOpportunities(req, res) {
     const [rows] = await pool.query(sql, params);
     res.json(await attachSkills(rows));
   } catch (err) {
-    res.status(500).json({ message: 'Could not load opportunities.', error: err.message });
+    console.error('Could not load opportunities:', err);
+    res.status(500).json({ message: 'Could not load opportunities.' });
   }
 }
 
@@ -49,7 +50,8 @@ async function getOpportunity(req, res) {
     const [withSkills] = await attachSkills(rows);
     res.json(withSkills);
   } catch (err) {
-    res.status(500).json({ message: 'Could not load opportunity.', error: err.message });
+    console.error('Could not load opportunity:', err);
+    res.status(500).json({ message: 'Could not load opportunity.' });
   }
 }
 
@@ -73,7 +75,8 @@ async function createOpportunity(req, res) {
     }
     res.status(201).json({ id: oppId, message: 'Opportunity created.' });
   } catch (err) {
-    res.status(500).json({ message: 'Could not create opportunity.', error: err.message });
+    console.error('Could not create opportunity:', err);
+    res.status(500).json({ message: 'Could not create opportunity.' });
   }
 }
 
@@ -94,7 +97,8 @@ async function updateOpportunity(req, res) {
     }
     res.json({ message: 'Opportunity updated.' });
   } catch (err) {
-    res.status(500).json({ message: 'Could not update opportunity.', error: err.message });
+    console.error('Could not update opportunity:', err);
+    res.status(500).json({ message: 'Could not update opportunity.' });
   }
 }
 
@@ -103,7 +107,8 @@ async function deleteOpportunity(req, res) {
     await pool.execute('UPDATE opportunities SET status = \'Closed\' WHERE id = ?', [req.params.id]);
     res.json({ message: 'Opportunity closed.' });
   } catch (err) {
-    res.status(500).json({ message: 'Could not close opportunity.', error: err.message });
+    console.error('Could not close opportunity:', err);
+    res.status(500).json({ message: 'Could not close opportunity.' });
   }
 }
 
